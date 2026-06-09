@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8880:8880"
+    environment:
+      # 로컬에서 Ollama를 쓸 때 true로 둡니다.
+      LOCAL_LLM: "true"
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      OLLAMA_MODEL: "gemma3:4b"
+      OLLAMA_NUM_CTX: "8192"
+      GOOGLE_MODEL: "gemma-3-4b-it"
+      GOOGLE_API_KEY: ""
+      OPEN_BROWSER: "false"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

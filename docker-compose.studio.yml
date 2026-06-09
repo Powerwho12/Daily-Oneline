@@ -1,0 +1,20 @@
+services:
+  studio:
+    build: .
+    command: ["python", "app/tuning_main.py"]
+    ports:
+      - "8881:8881"
+    volumes:
+      - ./app/tuning_data:/app/app/tuning_data
+      - ./training/output:/app/training/output
+    environment:
+      # 파인튜닝 후보 모델도 같은 LLM 제공자를 통해 비교합니다.
+      LOCAL_LLM: "true"
+      OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+      OLLAMA_MODEL: "gemma3:4b"
+      OLLAMA_NUM_CTX: "8192"
+      GOOGLE_MODEL: "gemma-3-4b-it"
+      GOOGLE_API_KEY: ""
+      OPEN_BROWSER: "false"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Oneline Tuning Studio</title>
+    <link rel="stylesheet" href="/studio-static/styles.css" />
+  </head>
+  <body>
+    <main class="studio-shell">
+      <header class="studio-header">
+        <div>
+          <p class="eyebrow">Developer Studio</p>
+          <h1>Daily Oneline 튜닝 성능 확인</h1>
+        </div>
+        <p>기본 모델의 답변을 확인하고 원하는 방향으로 고쳐서 파인튜닝 데이터를 누적합니다.</p>
+      </header>
+
+      <section class="dataset-panel" aria-label="누적 학습 데이터">
+        <div>
+          <p class="panel-kicker">Training Dataset</p>
+          <h2 id="datasetTotal">누적 학습 데이터 0개</h2>
+          <p id="datasetBreakdown">아직 저장된 검수 결과가 없습니다.</p>
+          <p id="buildStatus" class="build-status">학습 파일은 아직 생성하지 않았습니다.</p>
+        </div>
+        <div class="dataset-actions">
+          <label class="model-build-field">
+            <span>Ollama 모델명</span>
+            <input id="ollamaModelName" value="daily-oneline-tuned:v1" />
+          </label>
+          <label class="model-build-field">
+            <span>기반 모델</span>
+            <input id="ollamaBaseModel" value="gemma3:4b" />
+          </label>
+          <button id="buildOllamaModel" type="button">Ollama 모델 생성</button>
+        </div>
+      </section>
+
+      <section class="layout">
+        <form id="compareForm" class="panel">
+          <div class="field">
+            <label for="imageInput">평가 이미지</label>
+            <input id="imageInput" name="image" type="file" accept="image/*" required />
+          </div>
+
+          <div class="field">
+            <label for="textInput">유저 텍스트</label>
+            <textarea id="textInput" name="text" required placeholder="편하게 이야기 해주세요"></textarea>
+          </div>
+
+          <div class="field split">
+            <div>
+              <label for="expectedResponseType">기대 응답 방향</label>
+              <select id="expectedResponseType" name="expected_response_type">
+                <option value="">선택 안 함</option>
+                <option value="격려">격려</option>
+                <option value="공감">공감</option>
+                <option value="위로">위로</option>
+                <option value="칭찬">칭찬</option>
+              </select>
+            </div>
+            <div>
+              <label for="expectedImageTags">기대 이미지 태그</label>
+              <input id="expectedImageTags" name="expected_image_tags" placeholder="동물, 음식, 풍경, 감정" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="promptTweak">프롬프트 취향</label>
+            <input id="promptTweak" name="prompt_tweak" placeholder="예: 더 담백하게" />
+          </div>
+
+          <div class="field">
+            <label for="modelSelect">답변 생성 모델</label>
+            <select id="modelSelect"></select>
+          </div>
+
+          <div class="field preview-field">
+            <label>업로드 이미지</label>
+            <img id="uploadedPreview" class="uploaded-preview" alt="업로드한 평가 이미지 미리보기" hidden />
+            <p id="emptyUploadedPreview" class="preview-empty">아직 선택한 이미지가 없습니다.</p>
+          </div>
+
+          <button id="submitButton" type="submit">답변 생성하기</button>
+        </form>
+
+        <section class="results" id="results" aria-live="polite"></section>
+      </section>
+    </main>
+    <script src="/studio-static/app.js?v=20260604-cleanup"></script>
+  </body>
+</html>

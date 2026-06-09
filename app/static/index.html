@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daily Oneline | 오늘의 한줄</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260604-center-fix" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intro">
+        <div class="brand-lockup" aria-label="Daily Oneline 오늘의 한줄">
+          <img src="/static/daily-oneline-logo.png" alt="Daily Oneline 오늘의 한줄 로고" />
+          <div>
+            <p class="eyebrow">Daily Oneline</p>
+            <h1>오늘의 한줄</h1>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="오늘의 한줄">
+        <form id="analyzeForm" class="input-panel app-view is-active">
+          <div class="field">
+            <label for="imageInput">사진</label>
+            <div class="photo-drop" id="photoDrop" role="button" tabindex="0" aria-controls="imageInput">
+              <img id="preview" alt="선택한 이미지 미리보기" hidden />
+              <div id="emptyPreview" class="empty-preview">
+                <span>+</span>
+                <p>카메라로 촬영하거나 이미지를 올려주세요</p>
+              </div>
+            </div>
+            <input
+              id="imageInput"
+              class="native-file"
+              name="image"
+              type="file"
+              accept="image/*"
+              capture="environment"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="textInput">오늘의 마음</label>
+            <textarea
+              id="textInput"
+              name="text"
+              maxlength="300"
+              placeholder="오늘 마음에 남은 장면이나 기분을 짧게 적어주세요"
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="promptTweak">내 취향 살짝 더하기</label>
+            <input
+              id="promptTweak"
+              name="prompt_tweak"
+              maxlength="300"
+              placeholder="예: 더 담백하게, 친구처럼, 시처럼"
+            />
+          </div>
+
+          <button id="submitButton" type="submit">오늘의 한줄 받기</button>
+        </form>
+
+        <aside id="resultPanel" class="result-panel app-view" aria-live="polite" hidden>
+          <div class="result-card idle" id="resultCard">
+            <img class="result-logo" src="/static/daily-oneline-logo.png" alt="" />
+            <div class="loader" id="loader" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <p>한줄을 쓰고 있어요</p>
+            </div>
+            <p class="result-kicker">Daily Oneline</p>
+            <img id="resultImage" class="result-image" alt="오늘의 한줄에 사용된 이미지" hidden />
+            <h2 id="message"></h2>
+            <div class="tag-groups">
+              <div>
+                <span class="tag-title">보이는 것</span>
+                <div id="imageTags" class="tags"></div>
+              </div>
+              <div>
+                <span class="tag-title">분위기</span>
+                <div id="visualMoodTags" class="tags"></div>
+              </div>
+              <div>
+                <span class="tag-title">감정</span>
+                <div id="emotionTags" class="tags"></div>
+              </div>
+              <div>
+                <span class="tag-title">응답</span>
+                <div id="responseType" class="tags"></div>
+              </div>
+            </div>
+            <button id="backButton" class="back-button" type="button" aria-label="입력 화면으로 돌아가기" hidden>
+              <span aria-hidden="true">←</span>
+              다시 적기
+            </button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="/static/app.js?v=20260604-center-fix"></script>
+  </body>
+</html>

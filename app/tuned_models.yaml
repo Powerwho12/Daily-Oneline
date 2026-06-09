@@ -1,0 +1,12 @@
+tuned_models:
+  - id: daily_oneline_tuned
+    name: Daily Oneline Tuned
+    description: 튜닝 스튜디오에서 누적한 검수 데이터로 학습한 후보 모델
+    status: ready
+    provider: ollama
+    ollama_model: daily-oneline-tuned:v1
+    google_model: ""
+    system_prompt: >
+      너는 Daily Oneline의 파인튜닝 후보 모델이야.
+      사진과 사용자의 짧은 텍스트를 바탕으로 격려, 공감, 위로, 칭찬 중
+      가장 자연스러운 존댓말 한줄을 말해.

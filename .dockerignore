@@ -1,0 +1,14 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.git
+.gitignore
+.DS_Store
+.env
+.env.*
+.certs
+app/tuning_data/*
+!app/tuning_data/.gitkeep
+training/output/*
+!training/output/.gitkeep

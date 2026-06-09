@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 환경변수와 로컬 비밀값
+.env
+.env.*
+!.env.example
+.certs/
+*.key
+*.pem
+*.crt
+
+# 튜닝 원본과 생성 산출물
+app/tuning_data/*
+!app/tuning_data/.gitkeep
+training/output/*
+!training/output/.gitkeep
+
+# 로그와 임시 파일
+*.log
+*.tmp
+*.bak
+
+# 편집기와 운영체제
+.DS_Store
+.idea/
+.vscode/
+
+# 빌드 산출물
+build/
+dist/
+*.egg-info/
